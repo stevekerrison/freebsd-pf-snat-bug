@@ -1,0 +1,369 @@
+openbsd8# ./demo.sh 8 14 hvn0 hvn1 hvn2
+add net default: gateway 2001:db8:bbbb::14: File exists
+Waiting for peer '2001:db8:bbbb::14' to be up
+
+TESTS WITH NO ALIASES ON THE TARGET INTERFACE
+
+
+====================================
+Test: 1
+Running test 'source-hash of dynamic interface network without aliases' with NAT rule 'match out on $b_if inet6 from 2001:db8:aaaa::/56 to !2001:db8:aaaa::/56 nat-to ($pd_if:network:0) source-hash 0x012345678901234567890123456789ab static-port'
+====================================
+==================
+Watch for packet leaving hvn1, expect translated source address to be 2001:db8:ffff:0:<random-ish>
+==================
+00:31:30.239417 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+00:31:32.261801 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+==================
+If the source address was simply 2001:db8:ffff::, then the entire IID got masked off somewhere.
+If the second captured packet was 2001:db8:ffff::1, then round-robin in effect.
+Expect two different source addresses in random mode
+==================
+
+====================================
+Test: 2
+Running test 'round robin of dynamic interface network without aliases' with NAT rule 'match out on $b_if inet6 from 2001:db8:aaaa::/56 to !2001:db8:aaaa::/56 nat-to ($pd_if:network:0) round-robin static-port'
+====================================
+==================
+Watch for packet leaving hvn1, expect translated source address to be 2001:db8:ffff:0:<random-ish>
+==================
+00:31:36.290435 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+00:31:38.302518 2001:db8:ffff::1 > 2001:db8:eeee::8: icmp6: echo request
+==================
+If the source address was simply 2001:db8:ffff::, then the entire IID got masked off somewhere.
+If the second captured packet was 2001:db8:ffff::1, then round-robin in effect.
+Expect two different source addresses in random mode
+==================
+
+====================================
+Test: 3
+Running test 'random of dynamic interface network without aliases' with NAT rule 'match out on $b_if inet6 from 2001:db8:aaaa::/56 to !2001:db8:aaaa::/56 nat-to ($pd_if:network:0) random static-port'
+====================================
+==================
+Watch for packet leaving hvn1, expect translated source address to be 2001:db8:ffff:0:<random-ish>
+==================
+00:31:42.339854 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+00:31:44.361958 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+==================
+If the source address was simply 2001:db8:ffff::, then the entire IID got masked off somewhere.
+If the second captured packet was 2001:db8:ffff::1, then round-robin in effect.
+Expect two different source addresses in random mode
+==================
+
+====================================
+Test: 4
+Running test 'source-hash of dynamic interface network with aliases' with NAT rule 'match out on $b_if inet6 from 2001:db8:aaaa::/56 to !2001:db8:aaaa::/56 nat-to ($pd_if:network) source-hash 0x012345678901234567890123456789ab static-port'
+====================================
+==================
+Watch for packet leaving hvn1, expect translated source address to be 2001:db8:ffff:0:<random-ish>
+==================
+00:31:48.399458 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+00:31:50.421576 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+==================
+If the source address was simply 2001:db8:ffff::, then the entire IID got masked off somewhere.
+If the second captured packet was 2001:db8:ffff::1, then round-robin in effect.
+Expect two different source addresses in random mode
+==================
+
+====================================
+Test: 5
+Running test 'round robin of dynamic interface network with aliases' with NAT rule 'match out on $b_if inet6 from 2001:db8:aaaa::/56 to !2001:db8:aaaa::/56 nat-to ($pd_if:network) round-robin static-port'
+====================================
+==================
+Watch for packet leaving hvn1, expect translated source address to be 2001:db8:ffff:0:<random-ish>
+==================
+00:31:54.459886 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+00:31:56.482259 2001:db8:ffff::1 > 2001:db8:eeee::8: icmp6: echo request
+==================
+If the source address was simply 2001:db8:ffff::, then the entire IID got masked off somewhere.
+If the second captured packet was 2001:db8:ffff::1, then round-robin in effect.
+Expect two different source addresses in random mode
+==================
+
+====================================
+Test: 6
+Running test 'random of dynamic interface network with aliases' with NAT rule 'match out on $b_if inet6 from 2001:db8:aaaa::/56 to !2001:db8:aaaa::/56 nat-to ($pd_if:network) random static-port'
+====================================
+==================
+Watch for packet leaving hvn1, expect translated source address to be 2001:db8:ffff:0:<random-ish>
+==================
+00:32:00.519942 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+00:32:02.541104 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+==================
+If the source address was simply 2001:db8:ffff::, then the entire IID got masked off somewhere.
+If the second captured packet was 2001:db8:ffff::1, then round-robin in effect.
+Expect two different source addresses in random mode
+==================
+
+====================================
+Test: 7
+Running test 'source-hash of static interface network without aliases' with NAT rule 'match out on $b_if inet6 from 2001:db8:aaaa::/56 to !2001:db8:aaaa::/56 nat-to $pd_if:network:0 source-hash 0x012345678901234567890123456789ab static-port'
+====================================
+==================
+Watch for packet leaving hvn1, expect translated source address to be 2001:db8:ffff:0:<random-ish>
+==================
+00:32:06.579395 2001:db8:ffff:0:7c58:d812:c6:76f4 > 2001:db8:eeee::8: icmp6: echo request
+00:32:08.601060 2001:db8:ffff:0:7c58:d812:c6:76f4 > 2001:db8:eeee::8: icmp6: echo request
+==================
+If the source address was simply 2001:db8:ffff::, then the entire IID got masked off somewhere.
+If the second captured packet was 2001:db8:ffff::1, then round-robin in effect.
+Expect two different source addresses in random mode
+==================
+
+====================================
+Test: 8
+Running test 'round robin of static interface network without aliases' with NAT rule 'match out on $b_if inet6 from 2001:db8:aaaa::/56 to !2001:db8:aaaa::/56 nat-to $pd_if:network:0 round-robin static-port'
+====================================
+==================
+Watch for packet leaving hvn1, expect translated source address to be 2001:db8:ffff:0:<random-ish>
+==================
+00:32:12.639355 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+00:32:14.661038 2001:db8:ffff::1 > 2001:db8:eeee::8: icmp6: echo request
+==================
+If the source address was simply 2001:db8:ffff::, then the entire IID got masked off somewhere.
+If the second captured packet was 2001:db8:ffff::1, then round-robin in effect.
+Expect two different source addresses in random mode
+==================
+
+====================================
+Test: 9
+Running test 'random of static interface network without aliases' with NAT rule 'match out on $b_if inet6 from 2001:db8:aaaa::/56 to !2001:db8:aaaa::/56 nat-to $pd_if:network:0 random static-port'
+====================================
+==================
+Watch for packet leaving hvn1, expect translated source address to be 2001:db8:ffff:0:<random-ish>
+==================
+00:32:18.699425 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+00:32:20.721727 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+==================
+If the source address was simply 2001:db8:ffff::, then the entire IID got masked off somewhere.
+If the second captured packet was 2001:db8:ffff::1, then round-robin in effect.
+Expect two different source addresses in random mode
+==================
+
+====================================
+Test: 10
+Running test 'source-hash of static interface network with aliases' with NAT rule 'match out on $b_if inet6 from 2001:db8:aaaa::/56 to !2001:db8:aaaa::/56 nat-to $pd_if:network source-hash 0x012345678901234567890123456789ab static-port'
+====================================
+==================
+Watch for packet leaving hvn1, expect translated source address to be 2001:db8:ffff:0:<random-ish>
+==================
+00:32:24.760485 2001:db8:ffff:0:7c58:d812:c6:76f4 > 2001:db8:eeee::8: icmp6: echo request
+00:32:26.781334 2001:db8:ffff:0:7c58:d812:c6:76f4 > 2001:db8:eeee::8: icmp6: echo request
+==================
+If the source address was simply 2001:db8:ffff::, then the entire IID got masked off somewhere.
+If the second captured packet was 2001:db8:ffff::1, then round-robin in effect.
+Expect two different source addresses in random mode
+==================
+
+====================================
+Test: 11
+Running test 'round robin of static interface network with aliases' with NAT rule 'match out on $b_if inet6 from 2001:db8:aaaa::/56 to !2001:db8:aaaa::/56 nat-to $pd_if:network round-robin static-port'
+====================================
+==================
+Watch for packet leaving hvn1, expect translated source address to be 2001:db8:ffff:0:<random-ish>
+==================
+00:32:30.819462 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+00:32:32.840999 2001:db8:ffff::1 > 2001:db8:eeee::8: icmp6: echo request
+==================
+If the source address was simply 2001:db8:ffff::, then the entire IID got masked off somewhere.
+If the second captured packet was 2001:db8:ffff::1, then round-robin in effect.
+Expect two different source addresses in random mode
+==================
+
+====================================
+Test: 12
+Running test 'random of static interface network with aliases' with NAT rule 'match out on $b_if inet6 from 2001:db8:aaaa::/56 to !2001:db8:aaaa::/56 nat-to $pd_if:network random static-port'
+====================================
+==================
+Watch for packet leaving hvn1, expect translated source address to be 2001:db8:ffff:0:<random-ish>
+==================
+00:32:36.879880 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+00:32:38.901232 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+==================
+If the source address was simply 2001:db8:ffff::, then the entire IID got masked off somewhere.
+If the second captured packet was 2001:db8:ffff::1, then round-robin in effect.
+Expect two different source addresses in random mode
+==================
+
+TESTS WITH AN ALIAS ON THE TARGET INTERFACE
+
+
+====================================
+Test: 13
+Running test 'source-hash of dynamic interface network without aliases' with NAT rule 'match out on $b_if inet6 from 2001:db8:aaaa::/56 to !2001:db8:aaaa::/56 nat-to ($pd_if:network:0) source-hash 0x012345678901234567890123456789ab static-port'
+====================================
+==================
+Watch for packet leaving hvn1, expect translated source address to be 2001:db8:ffff:0:<random-ish>
+==================
+00:32:43.989328 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+00:32:46.011273 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+==================
+If the source address was simply 2001:db8:ffff::, then the entire IID got masked off somewhere.
+If the second captured packet was 2001:db8:ffff::1, then round-robin in effect.
+Expect two different source addresses in random mode
+==================
+
+====================================
+Test: 14
+Running test 'round robin of dynamic interface network without aliases' with NAT rule 'match out on $b_if inet6 from 2001:db8:aaaa::/56 to !2001:db8:aaaa::/56 nat-to ($pd_if:network:0) round-robin static-port'
+====================================
+==================
+Watch for packet leaving hvn1, expect translated source address to be 2001:db8:ffff:0:<random-ish>
+==================
+00:32:50.049375 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+00:32:52.071366 2001:db8:ffff::1 > 2001:db8:eeee::8: icmp6: echo request
+==================
+If the source address was simply 2001:db8:ffff::, then the entire IID got masked off somewhere.
+If the second captured packet was 2001:db8:ffff::1, then round-robin in effect.
+Expect two different source addresses in random mode
+==================
+
+====================================
+Test: 15
+Running test 'random of dynamic interface network without aliases' with NAT rule 'match out on $b_if inet6 from 2001:db8:aaaa::/56 to !2001:db8:aaaa::/56 nat-to ($pd_if:network:0) random static-port'
+====================================
+==================
+Watch for packet leaving hvn1, expect translated source address to be 2001:db8:ffff:0:<random-ish>
+==================
+00:32:56.110189 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+00:32:58.131949 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+==================
+If the source address was simply 2001:db8:ffff::, then the entire IID got masked off somewhere.
+If the second captured packet was 2001:db8:ffff::1, then round-robin in effect.
+Expect two different source addresses in random mode
+==================
+
+====================================
+Test: 16
+Running test 'source-hash of dynamic interface network with aliases' with NAT rule 'match out on $b_if inet6 from 2001:db8:aaaa::/56 to !2001:db8:aaaa::/56 nat-to ($pd_if:network) source-hash 0x012345678901234567890123456789ab static-port'
+====================================
+==================
+Watch for packet leaving hvn1, expect translated source address to be 2001:db8:ffff:0:<random-ish>
+==================
+00:33:02.169883 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+00:33:04.191299 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+==================
+If the source address was simply 2001:db8:ffff::, then the entire IID got masked off somewhere.
+If the second captured packet was 2001:db8:ffff::1, then round-robin in effect.
+Expect two different source addresses in random mode
+==================
+
+====================================
+Test: 17
+Running test 'round robin of dynamic interface network with aliases' with NAT rule 'match out on $b_if inet6 from 2001:db8:aaaa::/56 to !2001:db8:aaaa::/56 nat-to ($pd_if:network) round-robin static-port'
+====================================
+==================
+Watch for packet leaving hvn1, expect translated source address to be 2001:db8:ffff:0:<random-ish>
+==================
+00:33:08.239647 2001:db8:1234:: > 2001:db8:eeee::8: icmp6: echo request
+00:33:10.251053 2001:db8:1234::1 > 2001:db8:eeee::8: icmp6: echo request
+==================
+If the source address was simply 2001:db8:ffff::, then the entire IID got masked off somewhere.
+If the second captured packet was 2001:db8:ffff::1, then round-robin in effect.
+Expect two different source addresses in random mode
+==================
+
+====================================
+Test: 18
+Running test 'random of dynamic interface network with aliases' with NAT rule 'match out on $b_if inet6 from 2001:db8:aaaa::/56 to !2001:db8:aaaa::/56 nat-to ($pd_if:network) random static-port'
+====================================
+==================
+Watch for packet leaving hvn1, expect translated source address to be 2001:db8:ffff:0:<random-ish>
+==================
+00:33:14.279488 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+00:33:16.292387 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+==================
+If the source address was simply 2001:db8:ffff::, then the entire IID got masked off somewhere.
+If the second captured packet was 2001:db8:ffff::1, then round-robin in effect.
+Expect two different source addresses in random mode
+==================
+
+====================================
+Test: 19
+Running test 'source-hash of static interface network without aliases' with NAT rule 'match out on $b_if inet6 from 2001:db8:aaaa::/56 to !2001:db8:aaaa::/56 nat-to $pd_if:network:0 source-hash 0x012345678901234567890123456789ab static-port'
+====================================
+==================
+Watch for packet leaving hvn1, expect translated source address to be 2001:db8:ffff:0:<random-ish>
+==================
+00:33:20.329486 2001:db8:ffff:0:7c58:d812:c6:76f4 > 2001:db8:eeee::8: icmp6: echo request
+00:33:22.351938 2001:db8:ffff:0:7c58:d812:c6:76f4 > 2001:db8:eeee::8: icmp6: echo request
+==================
+If the source address was simply 2001:db8:ffff::, then the entire IID got masked off somewhere.
+If the second captured packet was 2001:db8:ffff::1, then round-robin in effect.
+Expect two different source addresses in random mode
+==================
+
+====================================
+Test: 20
+Running test 'round robin of static interface network without aliases' with NAT rule 'match out on $b_if inet6 from 2001:db8:aaaa::/56 to !2001:db8:aaaa::/56 nat-to $pd_if:network:0 round-robin static-port'
+====================================
+==================
+Watch for packet leaving hvn1, expect translated source address to be 2001:db8:ffff:0:<random-ish>
+==================
+00:33:26.389387 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+00:33:28.412465 2001:db8:ffff::1 > 2001:db8:eeee::8: icmp6: echo request
+==================
+If the source address was simply 2001:db8:ffff::, then the entire IID got masked off somewhere.
+If the second captured packet was 2001:db8:ffff::1, then round-robin in effect.
+Expect two different source addresses in random mode
+==================
+
+====================================
+Test: 21
+Running test 'random of static interface network without aliases' with NAT rule 'match out on $b_if inet6 from 2001:db8:aaaa::/56 to !2001:db8:aaaa::/56 nat-to $pd_if:network:0 random static-port'
+====================================
+==================
+Watch for packet leaving hvn1, expect translated source address to be 2001:db8:ffff:0:<random-ish>
+==================
+00:33:32.440245 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+00:33:34.461879 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+==================
+If the source address was simply 2001:db8:ffff::, then the entire IID got masked off somewhere.
+If the second captured packet was 2001:db8:ffff::1, then round-robin in effect.
+Expect two different source addresses in random mode
+==================
+
+====================================
+Test: 22
+Running test 'source-hash of static interface network with aliases' with NAT rule 'match out on $b_if inet6 from 2001:db8:aaaa::/56 to !2001:db8:aaaa::/56 nat-to $pd_if:network source-hash 0x012345678901234567890123456789ab static-port'
+====================================
+==================
+Watch for packet leaving hvn1, expect translated source address to be 2001:db8:ffff:0:<random-ish>
+==================
+00:33:38.500514 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+00:33:40.522370 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+==================
+If the source address was simply 2001:db8:ffff::, then the entire IID got masked off somewhere.
+If the second captured packet was 2001:db8:ffff::1, then round-robin in effect.
+Expect two different source addresses in random mode
+==================
+
+====================================
+Test: 23
+Running test 'round robin of static interface network with aliases' with NAT rule 'match out on $b_if inet6 from 2001:db8:aaaa::/56 to !2001:db8:aaaa::/56 nat-to $pd_if:network round-robin static-port'
+====================================
+==================
+Watch for packet leaving hvn1, expect translated source address to be 2001:db8:ffff:0:<random-ish>
+==================
+00:33:44.559421 2001:db8:1234:: > 2001:db8:eeee::8: icmp6: echo request
+00:33:46.582411 2001:db8:1234::1 > 2001:db8:eeee::8: icmp6: echo request
+==================
+If the source address was simply 2001:db8:ffff::, then the entire IID got masked off somewhere.
+If the second captured packet was 2001:db8:ffff::1, then round-robin in effect.
+Expect two different source addresses in random mode
+==================
+
+====================================
+Test: 24
+Running test 'random of static interface network with aliases' with NAT rule 'match out on $b_if inet6 from 2001:db8:aaaa::/56 to !2001:db8:aaaa::/56 nat-to $pd_if:network random static-port'
+====================================
+==================
+Watch for packet leaving hvn1, expect translated source address to be 2001:db8:ffff:0:<random-ish>
+==================
+00:33:50.631369 2001:db8:ffff:: > 2001:db8:eeee::8: icmp6: echo request
+00:33:52.652450 2001:db8:1234:: > 2001:db8:eeee::8: icmp6: echo request
+==================
+If the source address was simply 2001:db8:ffff::, then the entire IID got masked off somewhere.
+If the second captured packet was 2001:db8:ffff::1, then round-robin in effect.
+Expect two different source addresses in random mode
+==================
